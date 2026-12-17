@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fragrance Vault — WhatsApp Price Inquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --surface-soft: #f2ede3;
+      --ink: #171614;
+      --muted: #666158;
+      --line: rgba(23, 22, 20, 0.11);
+      --gold: #9a7432;
+      --gold-soft: rgba(154, 116, 50, 0.12);
+      --whatsapp: #187a43;
+      --whatsapp-hover: #126134;
+      --shadow: 0 12px 32px rgba(23, 22, 20, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 245, 239, 0.92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(23, 22, 20, 0.25);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      border-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+      border-color: var(--whatsapp-hover);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+    }
+
+    .badge-count {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f3ece0 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 5vw, 3rem);
+      line-height: 1.06;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 56ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(115px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controls {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 16px 14px;
+    }
+
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .results-meta {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4px 16px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .catalog-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(23, 22, 20, 0.09);
+    }
+
+    .bottle-stage {
+      height: 175px;
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #f3eee4 75%, #e9e1d2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .conc-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .house-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      line-height: 1.15;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-notes {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-bottom: auto;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-actions .btn {
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+    }
+
+    .load-more-wrap {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 20, 0.45);
+      z-index: 50;
+      display: none;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(430px, 100vw);
+      background: var(--surface);
+      z-index: 60;
+      box-shadow: -12px 0 36px rgba(23, 22, 20, 0.16);
+      display: none;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inquiry-item {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inquiry-item-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .inquiry-item-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-foot {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 20, 0.5);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-wrap.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(23, 22, 20, 0.22);
+    }
+
+    .modal-top {
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #f3eee4 80%);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .bottle-stage {
+        height: 145px;
+      }
+      .card-title {
+        font-size: 1.12rem;
+      }
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+      .header-actions .btn-soft {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-title">Scent &amp; Sillage</span>
+        <span class="brand-sub">Direct WhatsApp Price Inquiries</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-soft" href="https://wa.me/233206042959?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20perfumes." target="_blank" rel="noopener">
+          WhatsApp (0206042959)
+        </a>
+        <button class="btn btn-wa" id="openDrawerBtn" type="button">
+          Inquiry List <span class="badge-count" id="inquiryCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Curated Fragrance Catalog</span>
+        <h1>Explore Designer &amp; Niche Scents — Inquire for Pricing</h1>
+        <p>
+          Browse the full collection below. Prices are not listed publicly—tap
+          <strong>Get Price</strong> on any fragrance or add multiple scents to your
+          <strong>Inquiry List</strong> to message directly on WhatsApp.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-wa">Browse Fragrances</a>
+          <button type="button" class="btn" id="openDrawerHeroBtn">View Inquiry List</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="totalCatalogCount">0</div>
+          <div class="stat-label">Fragrances Listed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">WhatsApp</div>
+          <div class="stat-label">0206042959</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" id="catalog">
+    <div class="filter-bar">
+      <input
+        type="search"
+        id="searchInput"
+        class="input"
+        placeholder="Search by perfume, house, or note (e.g. Aventus, Dior, Vanilla)..."
+        aria-label="Search fragrances"
+      />
+      <select id="houseFilter" class="select" aria-label="Filter by brand or house">
+        <option value="ALL">All Houses &amp; Brands</option>
+      </select>
+      <select id="concFilter" class="select" aria-label="Filter by concentration">
+        <option value="ALL">All Concentrations</option>
+        <option value="EDP">Eau de Parfum (EDP)</option>
+        <option value="EDT">Eau de Toilette (EDT)</option>
+        <option value="PARFUM">Parfum / Extrait</option>
+      </select>
+      <button type="button" id="resetFiltersBtn" class="btn btn-soft">Reset</button>
+    </div>
+  </section>
+
+  <div class="results-meta">
+    <span id="showingSummary">Showing fragrances</span>
+    <span>Tap a bottle for details or inquire on WhatsApp</span>
+  </div>
+
+  <main class="catalog-wrap">
+    <div class="grid" id="fragranceGrid"></div>
+    <div class="load-more-wrap">
+      <button type="button" id="loadMoreBtn" class="btn" style="display:none;">Load More Fragrances</button>
+    </div>
+  </main>
+
+  <div class="backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="inquiryDrawer" aria-label="WhatsApp Inquiry List">
+    <div class="drawer-head">
+      <div>
+        <h2 style="font-size:1.5rem;">WhatsApp Inquiry List</h2>
+        <p style="font-size:0.8rem;color:var(--muted);">Send your selected fragrances to ask for prices</p>
+      </div>
+      <button type="button" class="modal-close" style="position:static;" id="closeDrawerBtn" aria-label="Close inquiry list">✕</button>
+    </div>
+    <div class="drawer-body" id="inquiryItemsList"></div>
+    <div class="drawer-foot">
+      <input
+        type="text"
+        id="customerNoteInput"
+        class="input"
+        placeholder="Optional note (e.g. delivery area or question)"
+      />
+      <a id="sendAllWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;padding:12px;">
+        Send Price Inquiry on WhatsApp
+      </a>
+      <button type="button" id="clearInquiryBtn" class="btn btn-soft" style="width:100%;">Clear List</button>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close details">✕</button>
+        <div id="modalBottle"></div>
+      </div>
+      <div class="modal-content">
+        <span class="house-tag" id="modalHouse"></span>
+        <h2 id="modalTitle" style="font-size:1.8rem;line-height:1.1;"></h2>
+        <p style="font-size:0.86rem;color:var(--muted);" id="modalMeta"></p>
+        <p style="font-size:0.9rem;color:var(--ink);" id="modalNotes"></p>
+        <p style="font-size:0.82rem;color:var(--muted);">
+          Pricing is shared directly on WhatsApp based on current availability.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+          <a id="modalWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">
+            Get Price on WhatsApp
+          </a>
+          <button type="button" id="modalAddInquiryBtn" class="btn btn-soft">
+            Add to Inquiry List
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "233206042959";
+    const RAW_PERFUMES = [
+      "Dior Sauvage EDP 100ml",
+      "Miss Dior EDP 100ml",
+      "Dior Ambre Nuit EDP 125ml",
+      "Dior BOIS TALISMAN EDP 125ml",
+      "Dior Fahrenheit EDT 100ml",
+      "Dior Gris Dior EDP 125ml",
+      "Dior Gris Dior EDP 250ml",
+      "Dior J'adore EDP 100ml",
+      "Dior J'adore L'Or PERFUME 80ml",
+      "Dior Jasmin Des Anges EDP 125ml",
+      "Dior Lucky EDP 125ml",
+      "Dior Sakura EDP 125ml",
+      "Bleu de Chanel L'EXCLUSIF Parfum 100ml",
+      "Bleu de Chanel Parfum 100ml",
+      "Chanel Bleu de Chanel EDT 100ml",
+      "Chanel Gabrielle EDP 35ml",
+      "Chanel N\u00b05 L'EAU EDP 100ml",
+      "MFK Baccarat rouge540 EDP 200ml",
+      "MFK Baccarat rouge540 Extrait EDP 200ml",
+      "MFK Baccarat rouge540 Extrait EDP 70ml",
+      "MFK kunky EDP 70ml",
+      "AMOUAGE JUBILATION 40 100ML",
+      "AMOUAGE SEARCH 100ml",
+      "Armani Acqua Di Gio EDP 125ml",
+      "Armani Acqua Di Gio EDT 100ml",
+      "Armani Code EDT 125ml",
+      "Armani My Way EDP 90ml",
+      "Armani POWER OF YOU EDP 90ml",
+      "Armani Prive Cuir Noir Eau de Parfum Intense 100ml",
+      "Armani Si Passione RED bloom EDP 100ml",
+      "Armani Stronger With You PERFUME EDP 100ml",
+      "Armani Stronger With You SANDALWOOD EDP 100ml",
+      "Armani Stronger With You TOBACCO EDP 100ml",
+      "AZZARO THE MOST WANTED EDP INTENSE 100ml",
+      "AZZARO THE MOST WANTED EDT INTENSE 100ml",
+      "AZZARO THE MOST WANTED perfum 100ml",
+      "BOSS HUGO THE SCENT MAGNETIC EDP 100ML",
+      "BOSS HUGO THE SCENT MAGNETIC ELIXIR 100ML",
+      "BURBERRY GODDESS EDP 100ML",
+      "Burberry Her Eau de Parfum 100ml",
+      "BVLGARI LE GEMME GARANAT 100ML",
+      "Bvlgari Aqva Pour Homme EDT 100ml",
+      "Bvlgari Omnia Amethyste EDT 65ml",
+      "By Kilian Angels Share ONTHE ROCKS EDP 50ml",
+      "By Kilian APPLE BRANDY EDP 50ml",
+      "By Kilian Blue Moon Ginger Dash EDP 50ml",
+      "BYREDO BLANCHE ABSOLU PERFUME 100ML",
+      "Calvin Klein CK ONE EDT 200ML",
+      "CAROLINA HERRERA GOOD GIRL NEW YORK BOWIASTIC EDP 80ML",
+      "CAROLINA HERRERA GOOD GIRL NEW YORK EDP 80ML",
+      "CAROLINA HERRERA LA BOMBA EDP 80ML",
+      "CAROLINA HERRERA Very GOOD GIRL NEW YORK IT'S SO GOOD TO BE BAD EDP 80ML",
+      "CAROLINA HERRERA Very GOOD GIRL NEW YORK VERY ELIXIR EDP 80ML",
+      "Chloe edp 75ml",
+      "Creed ABSOLU Aventus EDP 100ml",
+      "Creed Aventus 10th Anniversary EDP 100ml",
+      "Creed Aventus Cologne EDP 100ml",
+      "Creed Aventus EDP 100ml",
+      "Creed CENTAURUS EDP 100ml",
+      "Creed DELPHINUS EDP 100ml",
+      "Creed FLEURISSIMO 75ML",
+      "Creed FRAGARIA 75ML",
+      "Creed Love In Black EDP 75ml",
+      "Creed Love In White FOR SUMMER EDP 75ml",
+      "Creed ORIGINAL SANTAL 100ML",
+      "Creed Silver Mountain Water EDP 100ml",
+      "Creed Viking EDP 100ml",
+      "Creed WILD VETIVER 100ML",
+      "Dolce Gabbana K EDT 100ML",
+      "Dolce Gabbana K PERFUME 100ML",
+      "Dolce Gabbana Light Blue POUR HOMME EDT 125ML",
+      "Dolce Gabbana Light Blue SUMMER VIBES EDT 125ML",
+      "Dolce Gabbana Q PERFUME 100ML",
+      "Ex NIHILO BLUETALISMAN EXTRAIT DE PARFUM 100ML",
+      "Ex NIHILO FLEUR NARCOTIQUE EDP 100ML",
+      "GIVENCHY LINTERDIT EDP 80ML",
+      "GIVENCHY LINTERDIT EDP intense 80ML",
+      "Gucci Flora Gorgeous Gardenia EDP 100ml",
+      "Gucci Flora Gorgeous Magnolia EDP 100ml",
+      "Hugo Boss Boss Bottled Beyond Eau de Parfum 100ml",
+      "ISSEY MIYAKE LE SEL D'ISSEY EDT 125ML",
+      "JEAN PAUL GAULTTER SCANDAL INTENSE 100ML",
+      "JEAN PAUL GAULTTER ULTRA MALE 125ML",
+      "JO MALONE LONDON ENGLISH PEAR & FREESIA 100ML",
+      "JO MALONE LONDON WILD BLUEBELL 100ML",
+      "JO MALONE LONDON Wood Sage & Sea Salt 100ML",
+      "KAYALI JUICY APPLE | 01 EDP",
+      "KAYALI VANILLA CANDY ROCK SUGAR 142 EDP 100ML",
+      "KAYALI UTOPIA VANILLA COCO 21 100ML",
+      "LACOSTE L.12.12 SILVER GREY EDP 100ML",
+      "LACOSTE L.12.12 SILVER ROSE EDP 100ML",
+      "LANCOME IDOLE LE PARFUM 75ML",
+      "LANCOME La vie est belle L'ELIXIR 100ML",
+      "LANCOME miracle L'EAU DE PARFUM 75ML",
+      "Le Labo Another 13 EDP 100ml",
+      "Le Labo Santal 33 EDP 100ml",
+      "LOUIS VUITTON CALIFORNIA DREAM EDP 100ML",
+      "LOUIS VUITTON CITY OF STARS EDP 100ML",
+      "LOUIS VUITTON IMAGINATION EDP 100ML",
+      "LOUIS VUITTON INK MARK 100ML",
+      "LOUIS VUITTON OMBRE NOMADE 100ML",
+      "LOUIS VUITTON RAIN TEA 100ML",
+      "LV Afternoon Swim EDP 100ml",
+      "PACIFIC CHILL LOUIS VUITTON 100ML",
+      "LV STELLAR TIMES 100ML",
+      "MAISON MARGIELA REPLICA Beach Walk EDT 100ML",
+      "MOSCHINO TOY BOY 2 EDP 100ML",
+      "narciso EAU DE PARFUM AMBREE 90ML",
+      "narciso rodriguez for her forever EDP 100ML",
+      "Paco Rabanne Fame Eau de Parfum 100ml",
+      "Paco Rabanne Invictus VICTORI EDP 100ml",
+      "Paco Rabanne Million EDT 100ml",
+      "PARFUMS de MARLY PARIS DELINA EDP 75ML",
+      "PARFUMS de MARLY PARIS DELINA La Rosee EDP 75ML",
+      "PARFUMS de MARLY PARIS greenly EDP 125ML",
+      "PARFUMS de MARLY PARIS LAYTON EDP 125ML",
+      "POLO RALPH LAUREN BLUE EDT 125ML",
+      "PRADA PARADIGME EDP 100ML",
+      "PRADA PARADOXE INTENSE EDP 90ML",
+      "TOM FORD COSTA AZZURRA PARFUM 100ml",
+      "TOM FORD FUCKING FABULOUS EDP 100ml",
+      "TOM FORD MYRRHE MYSTERE EDP 100ml",
+      "TOM FORD OMBRE LEATHER EDP 100ML",
+      "TOM FORD OUD WOOD PARFUM 100ml",
+      "TOM FORD SOLEIL NEIGE EDP 100ML",
+      "TOM FORD TOBACCO OUD EDP 100ml",
+      "TOM FORD TOBACCO VANILLE EDP 100ml",
+      "TOM FORD VANILLE FATALE EDP 100ML",
+      "VALENTINO Donna Born In Roma CORAL FANTASY EDP 100ML",
+      "VALENTINO Donna Born In Roma EDP 100ML",
+      "VALENTINO Donna Born In Roma INTENSE EDP 100ML",
+      "VALENTINO Donna Born In Roma IVORY 100ML",
+      "VALENTINO Donna BORN IN ROMA PURPLE MELANCHOLIA 100ML",
+      "VALENTINO Donna EDP 100ML",
+      "VALENTINO Uomo Born In Roma CORAL FANTASY EDT 100ML",
+      "VALENTINO Uomo Born In Roma INTENSE EDP 100ML",
+      "VALENTINO Uomo Born In Roma IVORY 100ML",
+      "VALENTINO Uomo Born In Roma ROCKSTUD NOIR EDT 100ML",
+      "VALENTINO Uomo INTENSE 100ML",
+      "Versace Bright Crystal EDT 90ml",
+      "Versace Eros EDP 100ml",
+      "Versace Eros EDT 100ml",
+      "Versace Eros Flame EDP 100ml",
+      "Versace Eros NAJIM POUR HOMME PARFUM 100ml",
+      "Versace Man Eau Fraiche EDT 100ml",
+      "Xerjoff Erba gold 2024 EDP 100ml",
+      "YSL BLACK OPIUM EDP 90ML",
+      "YSL L'HOMME BLUE ELECTRIQUE EDT 100ML",
+      "YSL L'HOMME EDP 100ML",
+      "YSL L'HOMME EDT 100ML",
+      "YSL LIBRE ABSOLU PLATINE EDP 90ml",
+      "YSL Libre Eau de Parfum Intense 90ml",
+      "YSL LIBRE LETTER EDP 90ml",
+      "YSL LIBRE PERFUME 90ml",
+      "YSL MYSLF EDP INTENSE 100ml",
+      "YSL MYSLF PERFUME 100ml",
+      "YSL SANTAL COUTURE EDP 100ML",
+      "YSL Y LE PARFUM 100ml",
+      "YSL Y Pioneer Men EDP 100ml"
+];
+
+    const HOUSE_PATTERNS = [
+      { test: /(dior|miss dior)/i, house: "Dior", tint: "#3b4656", liquid: "#6c809c" },
+      { test: /chanel/i, house: "Chanel", tint: "#1f242b", liquid: "#9a8254" },
+      { test: /mfk/i, house: "Maison Francis Kurkdjian", tint: "#5c262e", liquid: "#b5525c" },
+      { test: /amouage/i, house: "Amouage", tint: "#4a3822", liquid: "#c29b52" },
+      { test: /armani/i, house: "Giorgio Armani", tint: "#23323d", liquid: "#5b8299" },
+      { test: /azzaro/i, house: "Azzaro", tint: "#292726", liquid: "#9e6b3b" },
+      { test: /(boss|hugo)/i, house: "Hugo Boss", tint: "#262b30", liquid: "#7d8894" },
+      { test: /burberry/i, house: "Burberry", tint: "#57432c", liquid: "#b58b52" },
+      { test: /bvlgari/i, house: "Bvlgari", tint: "#273b36", liquid: "#598c7d" },
+      { test: /by kilian/i, house: "By Kilian", tint: "#47291c", liquid: "#b87333" },
+      { test: /byredo/i, house: "Byredo", tint: "#2c2c2c", liquid: "#b8b2a6" },
+      { test: /calvin klein/i, house: "Calvin Klein", tint: "#363b40", liquid: "#9aa3ab" },
+      { test: /carolina herrera/i, house: "Carolina Herrera", tint: "#4a1b2d", liquid: "#b8466f" },
+      { test: /chloe/i, house: "Chloé", tint: "#59443c", liquid: "#c79e8d" },
+      { test: /creed/i, house: "Creed", tint: "#243442", liquid: "#7b9bb5" },
+      { test: /dolce gabbana/i, house: "Dolce & Gabbana", tint: "#22394a", liquid: "#5c99bd" },
+      { test: /ex nihilo/i, house: "Ex Nihilo", tint: "#263347", liquid: "#6b8ec4" },
+      { test: /givenchy/i, house: "Givenchy", tint: "#2b232d", liquid: "#875c78" },
+      { test: /gucci/i, house: "Gucci", tint: "#294033", liquid: "#6da184" },
+      { test: /issey miyake/i, house: "Issey Miyake", tint: "#293a42", liquid: "#729eb0" },
+      { test: /jean paul gaultter/i, house: "Jean Paul Gaultier", tint: "#4d232c", liquid: "#bd596d" },
+      { test: /jo malone/i, house: "Jo Malone London", tint: "#464a3e", liquid: "#a6ad96" },
+      { test: /kayali/i, house: "Kayali", tint: "#592b3b", liquid: "#c96b8b" },
+      { test: /lacoste/i, house: "Lacoste", tint: "#353c42", liquid: "#95a1ab" },
+      { test: /lancome/i, house: "Lancôme", tint: "#542d42", liquid: "#bd759c" },
+      { test: /le labo/i, house: "Le Labo", tint: "#3b342b", liquid: "#a89274" },
+      { test: /(louis vuitton|lv|pacific chill)/i, house: "Louis Vuitton", tint: "#3b2c1e", liquid: "#b88a54" },
+      { test: /maison margiela/i, house: "Maison Margiela", tint: "#4a4339", liquid: "#bfb099" },
+      { test: /moschino/i, house: "Moschino", tint: "#27313d", liquid: "#738ba6" },
+      { test: /narciso/i, house: "Narciso Rodriguez", tint: "#4a2e35", liquid: "#b57b88" },
+      { test: /paco rabanne/i, house: "Rabanne", tint: "#4a3b1b", liquid: "#c9a449" },
+      { test: /parfums de marly/i, house: "Parfums de Marly", tint: "#263b34", liquid: "#679c89" },
+      { test: /polo ralph lauren/i, house: "Ralph Lauren", tint: "#1e3552", liquid: "#5989c4" },
+      { test: /prada/i, house: "Prada", tint: "#2b2827", liquid: "#9e886b" },
+      { test: /tom ford/i, house: "Tom Ford", tint: "#241d18", liquid: "#9c7444" },
+      { test: /valentino/i, house: "Valentino", tint: "#3d2236", liquid: "#a86495" },
+      { test: /versace/i, house: "Versace", tint: "#1f384a", liquid: "#5792bd" },
+      { test: /xerjoff/i, house: "Xerjoff", tint: "#4d3a19", liquid: "#cfa244" },
+      { test: /ysl/i, house: "Yves Saint Laurent", tint: "#21262e", liquid: "#8f7a4c" }
+    ];
+
+    function detectHouse(name) {
+      for (const item of HOUSE_PATTERNS) {
+        if (item.test.test(name)) return item;
+      }
+      return { house: "Designer Collection", tint: "#2b2a28", liquid: "#8f7a52" };
+    }
+
+    function detectConcentration(name) {
+      const upper = name.toUpperCase();
+      if (/(EXTRAIT|PARFUM|L'EXCLUSIF|L'OR|ELIXIR)/.test(upper)) return "PARFUM";
+      if (/EDT/.test(upper)) return "EDT";
+      return "EDP";
+    }
+
+    function extractSize(name) {
+      const match = name.match(/(\d+\s?(?:ml|ML))/);
+      return match ? match[1].toLowerCase() : "Standard bottle";
+    }
+
+    function inferNotes(name) {
+      const lower = name.toLowerCase();
+      if (/vanilla|candy|coco|angel|apple brandy|most wanted|scandal|la vie est belle|black opium/.test(lower)) {
+        return "Warm vanilla, spiced amber, and sweet woody undertones";
+      }
+      if (/oud|tobacco|leather|cuir|fabulous|jubilation|ombre nomade|myrrhe/.test(lower)) {
+        return "Rich oud, smoked woods, spice, and resinous depth";
+      }
+      if (/aqua|acqua|blue|silver mountain|beach walk|pacific chill|california dream|sel d'issey|light blue|eros/.test(lower)) {
+        return "Crisp citrus, aquatic breeze, clean woods, and musk";
+      }
+      if (/rose|flora|jasmin|sakura|delina|fleur|miss dior|j'adore|idol|libre|good girl|paradoxe|blanche/.test(lower)) {
+        return "Luminous white florals, soft petals, and creamy musk";
+      }
+      return "Balanced top notes over a smooth woody-amber base";
+    }
+
+    let svgCounter = 0;
+    function renderBottleSVG(styleInfo, size = 120) {
+      svgCounter += 1;
+      const gradId = `liq-${svgCounter}`;
+      const glassId = `gls-${svgCounter}`;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${styleInfo.liquid}" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="${styleInfo.tint}" stop-opacity="0.98" />
+            </linearGradient>
+            <linearGradient id="${glassId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="108" rx="28" ry="5" fill="rgba(23,22,20,0.14)" />
+          <rect x="49" y="14" width="22" height="17" rx="4" fill="${styleInfo.tint}" />
+          <rect x="55" y="31" width="10" height="7" fill="#c9b27c" />
+          <rect x="31" y="38" width="58" height="66" rx="11" fill="url(#${gradId})" stroke="${styleInfo.tint}" stroke-width="1.5" />
+          <rect x="35" y="42" width="50" height="58" rx="8" fill="url(#${glassId})" />
+          <rect x="39" y="61" width="42" height="22" rx="3" fill="#faf7f2" fill-opacity="0.92" />
+          <line x1="45" y1="70" x2="75" y2="70" stroke="${styleInfo.tint}" stroke-width="2" stroke-linecap="round" />
+          <line x1="49" y1="76" x2="71" y2="76" stroke="#8a8479" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    const CATALOG = RAW_PERFUMES.map((rawName, idx) => {
+      const cleanName = rawName.replace(/\s+/g, " ").trim();
+      const houseInfo = detectHouse(cleanName);
+      return {
+        id: idx + 1,
+        name: cleanName,
+        house: houseInfo.house,
+        style: houseInfo,
+        concentration: detectConcentration(cleanName),
+        size: extractSize(cleanName),
+        notes: inferNotes(cleanName)
+      };
+    });
+
+    const PAGE_SIZE = 24;
+    let visibleCount = PAGE_SIZE;
+    let inquiryList = [];
+    let activeModalItem = null;
+
+    const gridEl = document.getElementById("fragranceGrid");
+    const houseFilterEl = document.getElementById("houseFilter");
+    const concFilterEl = document.getElementById("concFilter");
+    const searchInputEl = document.getElementById("searchInput");
+    const showingSummaryEl = document.getElementById("showingSummary");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+    function buildWhatsappUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function singleItemWhatsappLink(item) {
+      return buildWhatsappUrl(`Hello, could you please share the price and availability for ${item.name}?`);
+    }
+
+    function populateHouseOptions() {
+      const houses = Array.from(new Set(CATALOG.map(item => item.house))).sort();
+      houses.forEach(h => {
+        const opt = document.createElement("option");
+        opt.value = h;
+        opt.textContent = h;
+        houseFilterEl.appendChild(opt);
+      });
+    }
+
+    function getFilteredCatalog() {
+      const query = searchInputEl.value.trim().toLowerCase();
+      const selectedHouse = houseFilterEl.value;
+      const selectedConc = concFilterEl.value;
+
+      return CATALOG.filter(item => {
+        if (selectedHouse !== "ALL" && item.house !== selectedHouse) return false;
+        if (selectedConc !== "ALL" && item.concentration !== selectedConc) return false;
+        if (!query) return true;
+        return (
+          item.name.toLowerCase().includes(query) ||
+          item.house.toLowerCase().includes(query) ||
+          item.notes.toLowerCase().includes(query)
+        );
+      });
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredCatalog();
+      const slice = filtered.slice(0, visibleCount);
+
+      showingSummaryEl.textContent = `Showing ${slice.length} of ${filtered.length} matching fragrances (${CATALOG.length} in catalog)`;
+
+      if (slice.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <h3 style="font-size:1.5rem;margin-bottom:6px;">No matching fragrances</h3>
+            <p style="color:var(--muted);margin-bottom:14px;">Try a different search word or reset your filters.</p>
+            <button type="button" class="btn btn-soft" onclick="resetAllFilters()">Reset Filters</button>
+          </div>
+        `;
+        loadMoreBtn.style.display = "none";
+        return;
+      }
+
+      gridEl.innerHTML = slice.map(item => `
+        <article class="card">
+          <div class="bottle-stage" onclick="openDetailModal(${item.id})" title="View details">
+            <span class="conc-pill">${item.concentration}</span>
+            ${renderBottleSVG(item.style, 116)}
+          </div>
+          <div class="card-body">
+            <span class="house-tag">${item.house}</span>
+            <h3 class="card-title" onclick="openDetailModal(${item.id})">${item.name}</h3>
+            <p class="card-notes">${item.notes}</p>
+            <div class="card-actions">
+              <a class="btn btn-wa" href="${singleItemWhatsappLink(item)}" target="_blank" rel="noopener">
+                Get Price
+              </a>
+              <button type="button" class="btn btn-soft" onclick="addToInquiry(${item.id})" title="Add to WhatsApp Inquiry List">
+                + List
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      loadMoreBtn.style.display = slice.length < filtered.length ? "inline-flex" : "none";
+    }
+
+    function resetAllFilters() {
+      searchInputEl.value = "";
+      houseFilterEl.value = "ALL";
+      concFilterEl.value = "ALL";
+      visibleCount = PAGE_SIZE;
+      renderGrid();
+    }
+
+    function addToInquiry(id) {
+      const item = CATALOG.find(entry => entry.id === id);
+      if (!item) return;
+      const existing = inquiryList.find(entry => entry.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        inquiryList.push({ ...item, qty: 1 });
+      }
+      renderInquiryDrawer();
+      openDrawer();
+    }
+
+    function updateQty(id, delta) {
+      const target = inquiryList.find(entry => entry.id === id);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        inquiryList = inquiryList.filter(entry => entry.id !== id);
+      }
+      renderInquiryDrawer();
+    }
+
+    function renderInquiryDrawer() {
+      const listEl = document.getElementById("inquiryItemsList");
+      const countEl = document.getElementById("inquiryCount");
+      const sendBtn = document.getElementById("sendAllWhatsappBtn");
+      const noteVal = document.getElementById("customerNoteInput").value.trim();
+
+      const totalQty = inquiryList.reduce((acc, item) => acc + item.qty, 0);
+      countEl.textContent = String(totalQty);
+
+      if (inquiryList.length === 0) {
+        listEl.innerHTML = `
+          <p style="color:var(--muted);font-size:0.9rem;text-align:center;padding:24px 8px;">
+            Your inquiry list is empty. Tap <strong>+ List</strong> on any fragrance to collect scents and ask for prices in one message.
+          </p>
+        `;
+        sendBtn.href = buildWhatsappUrl(
+          noteVal
+            ? `Hello, I would like to inquire about perfume prices. Note: ${noteVal}`
+            : "Hello, I would like to inquire about your perfume prices."
+        );
+        return;
+      }
+
+      listEl.innerHTML = inquiryList.map(item => `
+        <div class="inquiry-item">
+          <div>
+            <div class="inquiry-item-title">${item.name}</div>
+            <div class="inquiry-item-sub">${item.house}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity">−</button>
+            <span style="min-width:18px;text-align:center;font-weight:700;font-size:0.85rem;">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="updateQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const lines = [
+        "Hello, could you please share the prices for these fragrances?",
+        "",
+        ...inquiryList.map(item => `• ${item.name} (Qty: ${item.qty})`)
+      ];
+      if (noteVal) {
+        lines.push("", `Note: ${noteVal}`);
+      }
+      sendBtn.href = buildWhatsappUrl(lines.join("\n"));
+    }
+
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("inquiryDrawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("inquiryDrawer").classList.remove("open");
+    }
+
+    function openDetailModal(id) {
+      const item = CATALOG.find(entry => entry.id === id);
+      if (!item) return;
+      activeModalItem = item;
+      document.getElementById("modalBottle").innerHTML = renderBottleSVG(item.style, 145);
+      document.getElementById("modalHouse").textContent = item.house;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalMeta").textContent = `Concentration: ${item.concentration} • Size: ${item.size}`;
+      document.getElementById("modalNotes").textContent = `Scent Profile: ${item.notes}`;
+      document.getElementById("modalWhatsappLink").href = singleItemWhatsappLink(item);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+      activeModalItem = null;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("totalCatalogCount").textContent = String(CATALOG.length);
+      populateHouseOptions();
+      renderGrid();
+      renderInquiryDrawer();
+
+      searchInputEl.addEventListener("input", () => {
+        visibleCount = PAGE_SIZE;
+        renderGrid();
+      });
+
+      houseFilterEl.addEventListener("change", () => {
+        visibleCount = PAGE_SIZE;
+        renderGrid();
+      });
+
+      concFilterEl.addEventListener("change", () => {
+        visibleCount = PAGE_SIZE;
+        renderGrid();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+      loadMoreBtn.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        renderGrid();
+      });
+
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("openDrawerHeroBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("customerNoteInput").addEventListener("input", renderInquiryDrawer);
+
+      document.getElementById("clearInquiryBtn").addEventListener("click", () => {
+        inquiryList = [];
+        renderInquiryDrawer();
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeDetailModal);
+      document.getElementById("detailModal").addEventListener("click", (e) => {
+        if (e.target.id === "detailModal") closeDetailModal();
+      });
+
+      document.getElementById("modalAddInquiryBtn").addEventListener("click", () => {
+        if (activeModalItem) {
+          addToInquiry(activeModalItem.id);
+          closeDetailModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
